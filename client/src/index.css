@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Natural, earthy, fresh palette */
+  --background: 0 0% 100%;       /* White */
+  --foreground: 150 10% 20%;     /* Dark earthy gray/green */
+  
+  --primary: 134 61% 41%;        /* #2e7d32 Fresh Green */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 34 40% 96%;       /* Light warm beige/off-white */
+  --secondary-foreground: 30 20% 30%;
+  
+  --muted: 120 10% 96%;
+  --muted-foreground: 120 10% 40%;
+  
+  --accent: 35 70% 50%;          /* Earthy Orange/Brown Accent */
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 120 10% 90%;
+  --input: 120 10% 90%;
+  --ring: 134 61% 41%;
+  
+  --radius: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+}
